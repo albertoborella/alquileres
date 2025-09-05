@@ -1,0 +1,42 @@
+<div class="modal" style="position: fixed; inset: 0; background: rgba(0,0,0,.5); display: flex; align-items: center; justify-content: center; z-index: 1050;">
+  <div class="modal-content" style="background: #fff; width: 420px; max-width: 92%; border-radius: 10px; box-shadow: 0 10px 30px rgba(0,0,0,.2); overflow: hidden;">
+    <div style="padding: 16px 18px; border-bottom: 1px solid #eee; display:flex; justify-content: space-between;">
+      <h4 style="margin: 0; font-size: 20px;font-family: Arial, Helvetica, sans-serif;text-align: center; align-items:center;">Nuevo Inmueble</h4>
+      <!-- <button type="button" class="btn btn-secondary btn-sm" onclick="this.closest('.modal').remove()">✕</button> -->
+    </div>
+
+    <form hx-post="{{ url_for('inmueble_create') }}"
+          hx-target="#tabla-inmuebles"
+          hx-swap="outerHTML"
+          style="padding: 16px 18px;">
+
+      <div style="margin-bottom: 10px;">
+        <label style="display:block; font-weight:300; margin-bottom:3px;font-family: Arial, Helvetica, sans-serif; font-size: 15px;">Propietario</label>
+        <input type="text" name="propietario" class="form-control" required style="width:100%;">
+      </div>
+
+      <div style="margin-bottom: 10px;">
+        <label style="display:block; font-weight:300; margin-bottom:3px;font-family: Arial, Helvetica, sans-serif; font-size: 15px;">Tipo</label>
+        <select name="tipo" class="form-control" required style="width:100%;">
+          <option value="rural">Rural</option>
+          <option value="urbano">Urbano</option>
+        </select>
+      </div>
+
+      <div style="margin-bottom: 10px;">
+        <label style="display:block; font-weight:300; margin-bottom:3px;font-family: Arial, Helvetica, sans-serif; font-size: 15px;">Dirección</label>
+        <input type="text" name="direccion" class="form-control" required style="width:100%;">
+      </div>
+
+      <div style="margin-bottom: 10px;">
+        <label style="display:block; font-weight:300; margin-bottom:3px;font-family: Arial, Helvetica, sans-serif; font-size: 15px;">Localidad</label>
+        <input type="text" name="localidad" class="form-control" required style="width:100%;">
+      </div>
+
+      <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 6px;">
+        <button type="button" class="btn btn-secondary btn-sm" onclick="this.closest('.modal').remove()">Cerrar</button>
+        <button type="submit" class="btn btn-success btn-sm">Guardar</button>
+      </div>
+    </form>
+  </div>
+</div>

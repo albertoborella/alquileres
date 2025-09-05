@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2 style="font-family: Arial, Helvetica, sans-serif; font-size: 25px; 
+            text-decoration: underline;text-align: center; color: blue;">
+    Reporte del alquiler con "{{contrato.inquilino.nombre}} {{contrato.inquilino.apellido}}""
+</h2>
+
+<h3 style="font-family: Arial, Helvetica, sans-serif; font-size: 20px; text-decoration: underline;">
+    Datos del Inmueble Alquilado
+</h3>
+<ul style="font-family: Arial, Helvetica, sans-serif; font-size: 14px;">
+    <li><b>Propietario:</b> {{ inmueble.propietario }}</li>
+    <li><b>Tipo:</b> {{ inmueble.tipo.name }} - 
+        <b>Contrato:</b> {{ contrato.fecha_inicio.strftime('%d/%m/%Y') }} hasta {{ contrato.fecha_fin.strftime('%d/%m/%Y') }}</li>
+    <li><b>Dirección:</b> {{ inmueble.direccion }}</li>
+    <li><b>Localidad:</b> {{ inmueble.localidad }}</li>
+</ul>
+
+
+
+<hr>
+<div style="display: flex; justify-content: space-between; width: 100%;">
+    <h3 style="font-family: Arial, Helvetica, sans-serif; font-size: 20px;">Pagos</h3>
+
+    <!-- Botón HTMX para abrir formulario -->
+    <button hx-get="/pagos/form/{{ contrato.id }}" 
+            hx-target="#modal-pago" 
+            hx-trigger="click"
+            hx-swap="innerHTML"
+            class="btn btn-info btn-sm">
+        Ingresar Pago
+    </button>
+</div>
+<!-- Contenedor donde se carga el formulario -->
+<div id="modal-pago"></div>
+
+<!-- Tabla dinámica que se reemplaza -->
+<div id="tabla-pagos">
+    {% include "tabla_pagos.html" %}
+</div>
+{% endblock %}
+

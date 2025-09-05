@@ -1,0 +1,75 @@
+{% if success_message %}
+<div
+  style="
+    padding: 8px;
+    background: #d1e7dd;
+    border: 1px solid #badbcc;
+    color: #0f5132;
+    border-radius: 5px;
+    margin-bottom: 10px;
+  "
+>
+  {{ success_message }}
+</div>
+{% endif %}
+
+<table class="table table-striped">
+  <thead>
+    <tr style="font-family: Arial, Helvetica, sans-serif; font-size: 14px">
+      <th>Fecha de pago</th>
+      <th>Monto</th>
+      <th>Método</th>
+      <th>Acciones</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for pago in pagos %}
+    <tr
+      id="pago-{{ pago.id }}"
+      style="font-family: Arial, Helvetica, sans-serif; font-size: 13px"
+    >
+      <td>{{ pago.fecha.strftime('%d/%m/%Y') }}</td>
+      <td>$ {{ "{:,.2f}".format(pago.monto) }}</td>
+      <td>{{ pago.metodo }}</td>
+      <td>
+        <button
+          class="btn btn-danger btn-sm"
+          ,
+          style="padding-bottom: 1px; padding-top: 1px"
+          hx-delete="/pagos/{{ pago.id }}"
+          hx-target="#pago-{{ pago.id }}"
+          hx-swap="outerHTML"
+        >
+          Eliminar
+        </button>
+      </td>
+    </tr>
+    {% else %}
+    <tr>
+      <td colspan="4">No hay pagos registrados</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+<div style="margin-top: 15px">
+  <button
+    hx-get="/pagos/form/total/{{ pagos[0].contrato_id if pagos else contrato_id }}"
+    hx-target="#total-contrato"
+    hx-swap="innerHTML"
+    style="
+      background: #0d6efd;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 15px;
+      color: white;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 4px;
+      cursor: pointer;
+    "
+  >
+    Ver total cobrado
+  </button>
+</div>
+
+<div id="total-contrato" style="margin-top: 10px"></div>

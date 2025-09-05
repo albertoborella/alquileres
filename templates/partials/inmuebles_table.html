@@ -1,0 +1,65 @@
+<table class="table table-striped table-sm">
+  <thead>
+    <tr style="font-family: Arial, Helvetica, sans-serif; font-size: 14px">
+      <th>Propietario</th>
+      <th>Tipo</th>
+      <th>Dirección</th>
+      <th>Localidad</th>
+      <th>Estado</th>
+      <th>Acciones</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for row in inmuebles %}
+    <tr style="font-family: Arial, Helvetica, sans-serif; font-size: 13px">
+      <td>{{ row.inmueble.propietario }}</td>
+      <td>{{ row.inmueble.tipo.name }}</td>
+      <td>{{ row.inmueble.direccion }}</td>
+      <td>{{ row.inmueble.localidad }}</td>
+      <td>{% if row.contrato %} Alquilado {% else %} Disponible {% endif %}</td>
+
+      <td>
+        {% if row.contrato %}
+        <a
+          href="/reportes/contrato/{{ row.contrato.id }}"
+          class="btn btn-primary btn-sm"
+          style="width: 120px; height: 28px"
+          >Ir a pagos</a
+        >
+        {% else %}
+        <button
+          type="button"
+          class="btn btn-success btn-sm"
+          style="width: 120px; height: 28px;"
+          hx-get="/contratos/form/{{ row.inmueble.id }}"
+          hx-target="#modal-contrato"
+          hx-trigger="click"
+        >
+          Crear contrato
+        </button>
+        {% endif %}
+
+        <!-- Botón eliminar -->
+        <button
+          type="button"
+          class="btn btn-danger btn-sm"
+          style="width: 100px; height: 28px"
+          hx-delete="{{ url_for('inmueble_delete', inmueble_id=row.inmueble.id) }}"
+          hx-target="#tabla-inmuebles"
+          hx-swap="outerHTML"
+          hx-confirm="¿Seguro que deseas eliminar este inmueble?"
+        >
+          Eliminar
+        </button>
+      </td>
+    </tr>
+    {% else %}
+    <tr>
+      <td colspan="6">No hay inmuebles registrados</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+<!-- Contenedor para modal de contrato (si lo usás en esta vista) -->
+<div id="modal-contrato"></div>

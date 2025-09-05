@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+    <h2 style="font-family: Arial, Helvetica, sans-serif; font-size: 20px;">
+        Lista de Inmuebles
+    </h2>
+
+    <button type="button" class="btn btn-warning btn-sm"
+            hx-get="{{ url_for('inmueble_form') }}"
+            hx-target="#modal-inmueble"
+            hx-trigger="click"
+            >
+        + Nuevo Inmueble
+    </button>
+</div>
+
+<!-- Tabla (sección que se actualiza por HTMX) -->
+<div id="tabla-inmuebles">
+    {% include "partials/inmuebles_table.html" %}
+</div>
+
+<!-- Contenedor del modal -->
+<div id="modal-inmueble"></div>
+{% endblock %}
+
+
+
+

@@ -1,0 +1,100 @@
+<div class="modal" id="modal-reporte-mensual">
+  <div class="modal-content">
+    <!-- Botón de cierre -->
+    <!-- <span class="close-btn"
+          hx-get="/reportes/close-modal"
+          hx-target="#modal-reporte-mensual"
+          hx-swap="outerHTML">&times;</span> -->
+    
+    <h2 style="font-family: Arial, sans-serif; text-align: center; color:#0056b3; margin-bottom:20px;">
+      Seleccionar período
+    </h2>
+
+    <form hx-get="/reportes/mensual"
+          hx-target="#contenido-reporte"
+          hx-swap="innerHTML">
+
+      <!-- Año -->
+      <div class="form-group">
+        <label for="year">Año</label>
+        <input type="number" name="year" id="year" class="form-control" required>
+      </div>
+
+      <!-- Mes (select con nombres) -->
+      <div class="form-group">
+        <label for="month">Mes</label>
+        <select name="month" id="month" class="form-control" required>
+          <option value="" disabled selected>-- Seleccione un mes --</option>
+          <option value="1">Enero</option>
+          <option value="2">Febrero</option>
+          <option value="3">Marzo</option>
+          <option value="4">Abril</option>
+          <option value="5">Mayo</option>
+          <option value="6">Junio</option>
+          <option value="7">Julio</option>
+          <option value="8">Agosto</option>
+          <option value="9">Septiembre</option>
+          <option value="10">Octubre</option>
+          <option value="11">Noviembre</option>
+          <option value="12">Diciembre</option>
+        </select>
+      </div>
+
+      <!-- Botones -->
+      <div class="form-actions" style="margin-top: 20px; display: flex; justify-content: space-between;">
+        <button type="submit" class="btn btn-primary">📊 Ver reporte</button>
+        <button type="button" class="btn btn-secondary"
+                hx-get="/reportes/close-modal"
+                hx-target="#modal-reporte-mensual"
+                hx-swap="outerHTML">Cancelar</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+
+<style>
+  .modal {
+  display: block;
+  position: fixed;
+  z-index: 9999;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.6);
+  font-family: Arial, sans-serif;
+}
+
+.modal-content {
+  background: #fff;
+  margin: 8% auto;
+  padding: 25px;
+  border-radius: 12px;
+  width: 400px;
+  max-width: 95%;
+  box-shadow: 0px 6px 20px rgba(0,0,0,0.25);
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+.form-group {
+  margin-bottom: 15px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 14px;
+  margin-bottom: 5px;
+  color: #333;
+}
+
+.form-control {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 14px;
+  box-sizing: border-box;
+}
+
+</style>
+
+
